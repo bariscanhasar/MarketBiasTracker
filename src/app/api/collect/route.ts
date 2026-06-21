@@ -11,6 +11,7 @@ export async function POST() {
       skipped: rss.skipped + reddit.skipped,
       rss: rss.added,
       reddit: reddit.added,
+      redditMode: reddit.mode, // "oauth" | "rss"
     });
   } catch (err) {
     return NextResponse.json({ success: false, error: String(err) }, { status: 500 });
